@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MuGöl Bilgi Ekranı</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;600;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10263d;color:#f4f7fb;font-family:"Avenir Next","Segoe UI",Roboto,sans-serif;min-height:100vh;padding:3vw}
+body.sabah{background:linear-gradient(160deg,#24527a,#c9785d)}body.gunduz{background:linear-gradient(160deg,#0d4f8b,#2f8fbd)}body.aksam{background:linear-gradient(160deg,#2b2457,#a14a6b)}body.gece{background:linear-gradient(160deg,#050a18,#182544)}
+body{background-attachment:fixed}
+#saat{font-size:20vw;font-weight:200;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#tarih{font-size:3vw}
+#bugun{display:none;margin-top:2vw;background:#ffd166;color:#1b2340;border-radius:14px;padding:2vw;font-size:3vw;font-weight:700}
+.alt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-top:3vw}
+.kutu{width:32%;background:rgba(255,255,255,.11);border-radius:18px;padding:2vw}
+h2{font-size:2.2vw;font-weight:600;margin-bottom:1vw}
+#derece{font-size:8vw;font-weight:300;line-height:1.1}
+#durum,#gunler p,li,table{font-size:1.8vw}
+#gunler p{margin-top:1vw;opacity:.85}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{padding:.5vw 0}th{opacity:.6;font-weight:400}
+td{border-radius:8px}
+td.ozel{color:#ffd166;font-weight:700;box-shadow:inset 0 -3px #ffd166}
+td.resmi{color:#ff9d9d;box-shadow:inset 0 -3px #ff9d9d}
+td.kisisel{color:#8ff0c4;box-shadow:inset 0 -3px #8ff0c4}
+td.bugun{background:#fff;color:#1b2340;font-weight:700}
+ul{list-style:none}li{display:flex;justify-content:space-between;padding:.9vw 0 .9vw 1vw;border-left:4px solid #ffd166;margin-bottom:.6vw}
+li.resmi{border-color:#ff9d9d}li.kisisel{border-color:#8ff0c4}
+li span:last-child{opacity:.75;white-space:nowrap;padding-left:8px}
+button,input{margin:8px 6px 0 0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px}
+@media (orientation:portrait){.kutu{width:100%;margin-bottom:4vw;padding:4vw}#saat{font-size:28vw}#tarih,#bugun,h2{font-size:5vw}#derece{font-size:18vw}#durum,#gunler p,li,table{font-size:4vw}}
+html,body{height:100%;overflow:hidden}body{padding:0}
+#serit{display:flex;height:100%;transition:transform .6s}
+.sayfa{flex:0 0 100%;height:100%;overflow:auto;padding:5vmin 6vmin 9vmin;display:flex}
+.ic{margin:auto;width:100%;max-width:150vmin;text-align:center}
+.kutu{width:100%;background:none;padding:0;margin:0}
+.ic h2{font-size:6vmin;margin-bottom:3vmin}
+#saat{font-size:30vw}#tarih{font-size:6vmin}#bugun{font-size:5vmin;margin-top:4vmin}
+#derece{font-size:28vmin}#durum,#gunler p{font-size:5vmin}
+#takvim table{font-size:5vmin}th,td{padding:1.6vmin 0}
+li{font-size:4.5vmin;text-align:left;padding:1.5vmin 0 1.5vmin 2vmin}
+#noktalar{position:fixed;left:0;right:0;bottom:2vmin;text-align:center}
+#noktalar button{width:14px;height:14px;padding:0;border-radius:50%;margin:0 8px}
+#noktalar button.secili{background:#fff}
+body.koyu{background:#000}body.orman{background:linear-gradient(160deg,#0f2e24,#3d6b4f)}
+body.acik{background:#eef2f7;color:#1b2340}
+.acik td.ozel{color:#8a5a00}.acik td.resmi{color:#b3261e}.acik td.kisisel{color:#0b6b45}.acik td.bugun{background:#1b2340;color:#fff}
+body.kalin #saat{font-weight:700}
+#noktalar button.secili{background:currentColor}
+#disli{position:fixed;top:2vmin;right:2vmin;margin:0;opacity:.6}
+#ayar{display:none;position:fixed;top:0;left:0;right:0;bottom:0;overflow:auto;background:#14213d;color:#f4f7fb;padding:24px;z-index:5}
+#ayar div{max-width:480px;margin:0 auto}
+#ayar label{display:block;margin-top:18px;font-size:16px}
+#ayar input,#ayar select{display:block;width:100%;margin:6px 0 0;background:#fff;color:#14213d}
+#ayar li{font-size:16px;align-items:center}#ayar li button{margin:0}
+body.gece2{background:linear-gradient(155deg,#0b1630,#213a6b);--v:#8fb8ff}body.koyu{background:linear-gradient(155deg,#000,#000);--v:#ffffff}body.altin{background:linear-gradient(155deg,#0d0b08,#2a2113);--v:#e2bd6b}body.orman{background:linear-gradient(155deg,#0b241b,#35624a);--v:#b9e6a8}body.okyanus{background:linear-gradient(155deg,#04283a,#0f7c8c);--v:#8ff0e6}body.gunbatimi{background:linear-gradient(155deg,#3a1c4a,#c8605a);--v:#ffd59e}body.lavanta{background:linear-gradient(155deg,#2c2650,#7a6bb0);--v:#e3d4ff}body.bordo{background:linear-gradient(155deg,#2a0a12,#7a2338);--v:#ffc2a8}body.acik{background:linear-gradient(155deg,#f7f9fc,#dfe6f0);--v:#2457c5}body.krem{background:linear-gradient(155deg,#faf5ea,#eadcc2);--v:#8a5a20}
+body{--v:#ffd98a;font-family:Manrope,"Avenir Next",Roboto,sans-serif;background-attachment:fixed}
+body.krem{color:#3b2f1e}.krem td.ozel{color:#8a5a00}.krem td.resmi{color:#a32a1e}.krem td.kisisel{color:#0b6b45}.krem td.bugun{background:#3b2f1e;color:#fff}
+.kutu{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:5vmin;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.acik .kutu,.krem .kutu{background:rgba(255,255,255,.65);border-color:rgba(0,0,0,.07);box-shadow:0 20px 50px rgba(60,50,30,.12)}
+.ic h2,#derece,#selam{color:var(--v)}
+#selam{font-size:5vmin;margin-bottom:2vmin}
+body.serif #saat,body.serif #derece,body.serif h2{font-family:"Cormorant Garamond",Georgia,serif}
+#saat{letter-spacing:-.04em}#tarih{opacity:.8;letter-spacing:.02em}
+#cizgi{height:3px;width:50vmin;margin:4vmin auto 0;background:rgba(128,128,128,.25);border-radius:3px}
+#cizgi i{display:block;height:100%;width:0;background:var(--v);border-radius:3px}
+#detay{font-size:3.8vmin;opacity:.75;margin:2vmin 0}
+#gunler{display:flex;margin-top:3vmin}#gunler p{flex:1;font-size:3.8vmin;line-height:1.7;border-top:1px solid rgba(128,128,128,.35);padding-top:2vmin}
+#gunler b{display:block;font-size:7vmin;font-weight:400}
+#noktalar button{transition:width .3s}#noktalar button.secili{width:34px;border-radius:8px;background:var(--v)}
+#temalar{display:flex;flex-wrap:wrap;margin-top:8px}
+#temalar button{width:30%;margin:0 3% 8px 0;height:58px;color:#fff;font-size:13px;text-shadow:0 1px 3px #000}
+#temalar button.secili{border:3px solid #fff}
+.sayfa.gomulu{padding:0 36px 34px}
+.gomulu iframe{width:100%;height:100%;border:0;border-radius:0 0 18px 18px;background:#fff}
+.ok{position:fixed;top:45%;margin:0;padding:12px 8px;width:30px;font-size:22px}
+#marka{position:fixed;top:2.5vmin;left:3vmin;font-weight:700;letter-spacing:.02em;font-size:max(14px,2.6vmin);opacity:.75}
+#olaylar li span:last-child{white-space:normal;opacity:1;padding:0}#olaylar li{font-size:3.4vmin}
+body,button,input,select,#saat,#derece,h2,body.serif #saat,body.serif #derece,body.serif h2{font-family:Nunito,"Avenir Next",Roboto,sans-serif}
+.sayfa{padding:10vmin 5vmin 13vmin}
+.kutu{border-radius:32px;padding:5vmin}
+.ic h2{font-weight:800;text-align:left}
+#yer{text-align:center!important}
+#selam{font-weight:600}#saat{font-weight:200}body.kalin #saat{font-weight:800}
+#tarih{display:inline-block;padding:1vmin 4vmin;border:1px solid rgba(128,128,128,.35);border-radius:99px}
+#derece{font-weight:200}
+#gunler p{border:0;background:rgba(128,128,128,.16);border-radius:20px;margin:0 1vmin;padding:2vmin}
+li{border:0!important;background:rgba(128,128,128,.14);border-radius:16px;padding:2vmin 3vmin;align-items:center}
+li.resmi{box-shadow:inset 5px 0 #ff9d9d}li.kisisel{box-shadow:inset 5px 0 #8ff0c4}li.ozel{box-shadow:inset 5px 0 var(--v)}
+td.bugun{background:var(--v)!important;color:#14213d!important;border-radius:99px}
+.acik td.bugun,.krem td.bugun{color:#fff!important}
+.iki{display:flex;align-items:stretch}.iki .kutu{flex:1;min-width:0}.iki .kutu+.kutu{margin-left:3vmin}
+.iki table{font-size:3.6vmin}#takvim table{font-size:3.6vmin}#olaylar li{font-size:3vmin}
+#noktalar{bottom:calc(2vmin + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%);display:flex;white-space:nowrap;padding:5px;border-radius:99px;background:rgba(128,128,128,.22)}
+#noktalar button,#noktalar button.secili{width:auto;height:auto;margin:0;border:0;border-radius:99px;padding:8px 14px;background:none;font-size:13px;font-weight:600}
+#noktalar button.secili{background:var(--v);color:#14213d}
+.acik #noktalar button.secili,.krem #noktalar button.secili{color:#fff}
+#disli{border-radius:99px}
+#ayar input,#ayar select{border:0;border-radius:14px;padding:13px;font-size:16px}
+#ayar button{border-radius:14px;padding:12px 18px;font-weight:600}
+#ayar button[onclick="ayarKaydet()"]{width:100%;margin-top:22px;background:#ffd166;color:#14213d;border:0;font-weight:800}
+@media (orientation:portrait){.iki{display:block}.iki .kutu+.kutu{margin:4vmin 0 0}#takvim table{font-size:4.5vmin}#olaylar li{font-size:3.8vmin}}
+#tam{position:fixed;top:2vmin;right:calc(2vmin + 100px);margin:0;opacity:.6;border-radius:99px}
+#tam[hidden]{display:none}
+#marka{max-width:40vw}
+#cevir{display:none}
+@media (orientation:portrait) and (max-width:600px){#cevir{display:flex;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;background:#0b1630;color:#fff;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px}}
+@media (orientation:landscape) and (max-height:600px){
+.sayfa{padding:44px 3vw 50px;overflow:hidden}
+.ic{max-width:none}.kutu{padding:3vh 2vw;border-radius:20px}
+.ic h2{font-size:5.5vh;margin-bottom:1.5vh}
+#selam{font-size:6vh;margin:0}#saat{font-size:38vh}#tarih{font-size:4.5vh;padding:1vh 3vw}#cizgi{margin-top:3vh}#bugun{font-size:4.5vh;margin-top:3vh;padding:1.5vh}
+#derece{font-size:18vh;line-height:1}#durum{font-size:5.5vh}#detay{font-size:4vh;margin:1vh 0}
+#gunler{margin-top:1vh}#gunler p{font-size:4vh;line-height:1.4;padding:1vh}#gunler b{font-size:6vh}
+.iki{display:flex}.iki .kutu+.kutu{margin:0 0 0 2vw}
+#takvim table,.iki table{font-size:4.5vh}th,td{padding:1vh 0;line-height:1.2}
+#liste li{font-size:3.6vh;line-height:1.15;padding:.8vh 1.5vw;margin-bottom:.8vh}#liste small{font-size:3vh}
+#noktalar{bottom:6px}#noktalar button,#noktalar button.secili{padding:6px 14px}
+#marka{font-size:14px;top:12px}#tam,#disli{top:6px;font-size:12px;padding:6px 10px}
+}
+.hava{display:flex;align-items:stretch}.simdi{flex:1.7;min-width:0}.yan{flex:1;margin-left:2vw;display:flex}
+#yer{text-align:center}.ust{display:flex;justify-content:center;align-items:center}#ikon{font-size:14vmin;margin-right:3vmin}
+#saatlik{display:flex;margin-top:2vmin;border-top:1px solid rgba(128,128,128,.35);padding-top:1.5vmin}#saatlik p{flex:1;font-size:3.6vmin}#saatlik b{display:block;font-weight:400;font-size:5vmin}
+#gunler{display:flex;flex-direction:column;justify-content:space-around;width:100%;margin:0}
+#gunler p,#gunler b{display:flex;margin:0;background:none;font-size:4vmin;padding:0}
+#gunler p{flex:0;justify-content:space-between;align-items:center;border-radius:0;white-space:nowrap}#gunler b{font-size:5vmin;margin:0 1vw}#gunler i{font-style:normal;opacity:.6}
+#ozet{display:flex;justify-content:center;flex-wrap:wrap;margin-top:3vmin}
+#ozet span{background:rgba(128,128,128,.2);border-radius:99px;padding:1.2vmin 3vmin;margin:0 1vmin;font-size:4vmin;font-weight:600}#ozet span:empty{display:none}
+@media (orientation:portrait){.hava{display:block}.yan{margin:4vmin 0 0}#gunler p{padding:1.5vmin 0}}
+@media (orientation:landscape) and (max-height:600px){
+.sayfa{padding:42px 2vw 48px}.kutu{padding:2.5vh 2vw}
+#selam{font-size:7vh}#saat{font-size:40vh}#tarih{font-size:5.5vh}#cizgi{margin-top:2vh}#ozet{margin-top:2.5vh}#ozet span{font-size:5vh;padding:1vh 2.5vw}
+.ic h2{font-size:6.5vh;margin-bottom:.5vh}
+#ikon{font-size:14vh}#derece{font-size:19vh}#durum{font-size:5.5vh;font-weight:600}#detay{font-size:4.6vh;line-height:1.4;margin:.5vh 0;opacity:.9}
+#saatlik{margin-top:1vh;padding-top:1vh}#saatlik p{font-size:4.6vh;line-height:1.25}#saatlik b{font-size:5.5vh}
+#gunler p{font-size:5vh;line-height:1.2;padding:0}#gunler b{font-size:6vh;line-height:1.2;padding:0}
+#takvim table,.iki table{font-size:5.3vh}th,td{padding:.7vh 0}
+#liste li{font-size:4.8vh;padding:1vh 1.5vw;margin-bottom:1.2vh}#liste small{font-size:4vh}
+#noktalar button,#noktalar button.secili{font-size:15px}#marka{font-size:15px}#tam,#disli{font-size:13px}
+}
+td.dini{color:#9fe8ff;font-weight:700;box-shadow:inset 0 -3px #9fe8ff}li.dini{box-shadow:inset 5px 0 #9fe8ff}.acik td.dini,.krem td.dini{color:#00647a}
+body.kkalin .sayfa *:not(#saat){font-weight:700!important}
+body.kcok .sayfa *:not(#saat){font-weight:800!important}
+body.kcok #saat{font-weight:800}
+body.bkucuk .ic{zoom:.88}
+@media (orientation:landscape) and (max-height:600px){body.kkalin .hava,body.kcok .hava{zoom:.9}}
+</style>
+</head>
+<body>
+<div id="cevir">MuGöl Bilgi Ekranı yatay kullanılır.<br>Telefonu yan çevirin.</div>
+<main id="serit">
+<section class="sayfa"><div class="ic"><div id="selam"></div><div id="saat">--:--</div>
+<div id="tarih"></div>
+<div id="cizgi"><i></i></div><div id="ozet"><span id="ozHava"></span><span id="siradaki"></span></div><div id="bugun"></div></div></section>
+<section class="sayfa"><div class="ic"><div class="hava">
+<div class="kutu simdi"><h2 id="yer"></h2><div class="ust"><span id="ikon"></span><span id="derece">--°</span></div><div id="durum">Hava durumu yükleniyor…</div><div id="detay"></div><div id="saatlik"></div></div>
+<div class="kutu yan"><div id="gunler"></div></div>
+</div></div></section>
+<section class="sayfa"><div class="ic"><div class="iki"><div class="kutu"><h2 id="ay"></h2><div id="takvim"></div></div><div class="kutu"><h2>Yaklaşan günler</h2><ul id="liste"></ul></div></div></div></section>
+</main>
+<nav id="noktalar"></nav>
+<div id="marka">MuGöl Bilgi Ekranı</div>
+<button id="tam" hidden onclick="tamEkran()">Tam ekran</button>
+<button id="disli" onclick="ayarAc()">Ayarlar</button>
+<div id="ayar"><div>
+  <h2 style="font-size:24px">MuGöl Bilgi Ekranı</h2>
+  <label>Şehir<input id="aSehir"></label>
+  <label>Tema</label><div id="temalar"></div>
+  <label>Saat görünümü<select id="aSaat"><option value="ince">İnce</option><option value="kalin">Kalın</option></select></label>
+  <label>Yazı kalınlığı<select id="aKalin" onchange="temaSec(secTema)"><option value="normal">Normal</option><option value="kalin">Kalın</option><option value="cok">Çok kalın</option></select></label>
+  <label>Yazı boyutu<select id="aBoyut" onchange="temaSec(secTema)"><option value="normal">Normal</option><option value="kucuk">Küçük</option></select></label>
+  <label>Sayfa geçişi<select id="aSure"><option value="10">10 saniyede bir</option><option value="30">30 saniyede bir</option><option value="0">Yalnızca elle</option></select></label>
+  <label>Özel gün ekle<input id="ozTarih" type="date"><input id="ozAd" placeholder="Örn. Annemin doğum günü"></label>
+  <button onclick="ekle()">Gün ekle</button>
+  <ul id="benim"></ul>
+  <button onclick="ayarKaydet()">Kaydet ve başlat</button>
+</div></div>
+<script>
+var TEMALAR=[["gok", "Gökyüzü", "#14639e,#c9785d"], ["gece2", "Gece mavisi", "#0b1630,#213a6b"], ["koyu", "Saf siyah", "#000,#000"], ["altin", "Siyah altın", "#0d0b08,#2a2113"], ["orman", "Orman", "#0b241b,#35624a"], ["okyanus", "Okyanus", "#04283a,#0f7c8c"], ["gunbatimi", "Gün batımı", "#3a1c4a,#c8605a"], ["lavanta", "Lavanta", "#2c2650,#7a6bb0"], ["bordo", "Bordo", "#2a0a12,#7a2338"], ["acik", "Açık", "#f7f9fc,#dfe6f0"], ["krem", "Krem", "#faf5ea,#eadcc2"]],secTema="gok";
+function temaSec(t){
+  secTema=t;
+  el('temalar').innerHTML=TEMALAR.map(function(m){return '<button type="button" class="'+(m[0]===t?'secili':'')+'" style="background:linear-gradient(155deg,'+m[2]+')" onclick="temaSec(\''+m[0]+'\')">'+m[1]+'</button>'}).join('');
+  document.body.className=(t==='gok'?'gunduz':t)+' '+el('aSaat').value+' k'+el('aKalin').value+' b'+el('aBoyut').value;
+}
+function simge(k){return k===0?'☀️':k<=2?'⛅':k===3?'☁️':k<=48?'🌫️':k<=67?'🌧️':k<=77?'❄️':k<=82?'🌦️':k<=86?'🌨️':'⛈️'}
+var ayar={tema:'gok',saat:'ince',sure:10},kurulu=false,sonGecis=Date.now();
+try{var k=JSON.parse(localStorage.getItem('ayar'));if(k){ayar=k;kurulu=true}}catch(e){}
+function gorunum(h){
+  var t=ayar.tema==='gok'?(h<6?'gece':h<11?'sabah':h<17?'gunduz':h<21?'aksam':'gece'):ayar.tema;
+  document.body.className=t+' '+ayar.saat+' k'+(ayar.kalinlik||'normal')+' b'+(ayar.boyut||'normal');
+}
+function benimListe(){
+  el('benim').innerHTML=kisisel.map(function(k,i){return '<li class="kisisel"><span>'+temiz(k.ad)+', '+k.g+' '+AYLAR[k.a-1]+'</span><button onclick="cikar('+i+')">Sil</button></li>'}).join('');
+}
+function cikar(i){kisisel.splice(i,1);kaydet();benimListe()}
+function ayarAc(){
+  el('aSehir').value=sehir.ad;
+  el('aSaat').value=ayar.saat;el('aKalin').value=ayar.kalinlik||'normal';el('aBoyut').value=ayar.boyut||'normal';temaSec(ayar.tema);el('aSure').value=ayar.sure;
+  benimListe();el('ayar').style.display='block';
+}
+function ayarKaydet(){
+  ayar={tema:secTema,kalinlik:el('aKalin').value,boyut:el('aBoyut').value,saat:el('aSaat').value,sure:+el('aSure').value};
+  try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){}
+  gorunum(new Date().getHours());
+  var ad=el('aSehir').value.trim();
+  function kapat(){el('ayar').style.display='none';git(0)}
+  if(!ad||ad===sehir.ad){kapat();return}
+  getir('https://geocoding-api.open-meteo.com/v1/search?count=1&language=tr&name='+encodeURIComponent(ad),function(v){
+    if(!v.results){alert('Şehir bulunamadı. Yazımı kontrol edin.');return}
+    var r=v.results[0];
+    sehir={ad:r.name,lat:r.latitude,lon:r.longitude};
+    try{localStorage.setItem('sehir',JSON.stringify(sehir))}catch(e){}
+    hava();kapat();
+  });
+}
+var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+var GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+var sehir={ad:'İstanbul',lat:41.01,lon:28.98}, sonGun=0;
+try{sehir=JSON.parse(localStorage.getItem('sehir'))||sehir}catch(e){}
+function el(i){return document.getElementById(i)}
+function iki(n){return (n<10?'0':'')+n}
+function saat(){
+  var d=new Date(),h=d.getHours();
+  el('saat').innerHTML=iki(h)+':'+iki(d.getMinutes());
+  el('selam').innerHTML=h<6?'İyi geceler':h<11?'Günaydın':h<18?'İyi günler':h<22?'İyi akşamlar':'İyi geceler';
+  document.querySelector('#cizgi i').style.width=d.getSeconds()/0.59+'%';
+  el('tarih').innerHTML=d.getDate()+' '+AYLAR[d.getMonth()]+' '+d.getFullYear()+', '+GUNLER[d.getDay()];
+  if(el('ayar').style.display!=='block')gorunum(h);
+  if(d.getDate()!==sonGun){sonGun=d.getDate();takvim(d)}
+}
+function gunler(y){
+  var l=[[1,1,'Yılbaşı','resmi'],[4,23,'Ulusal Egemenlik ve Çocuk Bayramı','resmi'],[5,1,'Emek ve Dayanışma Günü','resmi'],[5,19,'Gençlik ve Spor Bayramı','resmi'],[7,15,'Demokrasi ve Milli Birlik Günü','resmi'],[8,30,'Zafer Bayramı','resmi'],[10,29,'Cumhuriyet Bayramı','resmi'],[2,14,'Sevgililer Günü'],[3,8,'Dünya Kadınlar Günü'],[11,10,'Atatürk’ü Anma Günü'],[11,24,'Öğretmenler Günü'],[12,31,'Yılbaşı gecesi']];
+  l.push([5,1+(7-new Date(y,4,1).getDay())%7+7,'Anneler Günü']);
+  l.push([6,1+(7-new Date(y,5,1).getDay())%7+14,'Babalar Günü']);
+  if(y===2027){
+    [[1,4,'Miraç Kandili'],[1,22,'Berat Kandili'],[2,8,'Ramazan başlangıcı'],[3,5,'Kadir Gecesi'],[6,6,'Hicri Yılbaşı'],[6,15,'Aşure Günü'],[8,13,'Mevlid Kandili'],[12,2,'Regaib Kandili'],[12,24,'Miraç Kandili']].forEach(function(g){l.push([g[0],g[1],g[2],'dini'])});
+    l.push([3,8,'Ramazan Bayramı arifesi','resmi']);
+    for(var i=9;i<=11;i++)l.push([3,i,'Ramazan Bayramı','resmi']);
+    l.push([5,15,'Kurban Bayramı arifesi','resmi']);
+    for(var j=16;j<=19;j++)l.push([5,j,'Kurban Bayramı','resmi']);
+  }
+  var r=l.map(function(g){return{t:new Date(y,g[0]-1,g[1]),ad:g[2],tur:g[3]||'ozel'}});
+  kisisel.forEach(function(k){r.push({t:new Date(y,k.a-1,k.g),ad:k.ad,tur:'kisisel'})});
+  return r;
+}
+var kisisel=[];
+try{kisisel=JSON.parse(localStorage.getItem('gunlerim'))||[]}catch(e){}
+function temiz(m){return m.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function takvim(d){
+  var y=d.getFullYear(),a=d.getMonth(),g0=new Date(y,a,d.getDate());
+  var bos=(new Date(y,a,1).getDay()+6)%7,son=new Date(y,a+1,0).getDate(),isaret={};
+  gunler(y).forEach(function(o){if(o.t.getMonth()===a)isaret[o.t.getDate()]=o.tur});
+  var s='<table><tr><th>Pt</th><th>Sa</th><th>Ça</th><th>Pe</th><th>Cu</th><th>Ct</th><th>Pz</th></tr><tr>';
+  for(var i=0;i<bos;i++)s+='<td></td>';
+  for(var g=1;g<=son;g++){
+    s+='<td class="'+(g===d.getDate()?'bugun':isaret[g]||'')+'">'+g+'</td>';
+    if((g+bos)%7===0)s+='</tr><tr>';
+  }
+  el('ay').innerHTML=AYLAR[a]+' '+y;
+  el('takvim').innerHTML=s+'</tr></table>';
+  var hepsi=gunler(y).concat(gunler(y+1)).filter(function(o){return o.t>=g0}).sort(function(p,q){return p.t-q.t});
+  var bugunku=hepsi.filter(function(o){return +o.t===+g0}).map(function(o){return temiz(o.ad)});
+  el('bugun').style.display=bugunku.length?'block':'none';
+  el('bugun').innerHTML='Bugün: '+bugunku.join(', ');
+  var gorulen={},n=0,h='';
+  hepsi.forEach(function(o){
+    if(n>=4||gorulen[o.ad]||+o.t===+g0)return;
+    gorulen[o.ad]=1;n++;
+    h+='<li class="'+o.tur+'"><span>'+temiz(o.ad)+'<br><small>'+o.t.getDate()+' '+AYLAR[o.t.getMonth()]+'</small></span><span>'+Math.round((o.t-g0)/864e5)+' gün</span></li>';
+  });
+  el('liste').innerHTML=h;
+  var ilk=hepsi.filter(function(o){return +o.t!==+g0})[0];
+  el('siradaki').innerHTML=ilk?temiz(ilk.ad)+': '+Math.round((ilk.t-g0)/864e5)+' gün kaldı':'';
+}
+function kaydet(){try{localStorage.setItem('gunlerim',JSON.stringify(kisisel))}catch(e){}takvim(new Date())}
+function ekle(){
+  var p=el('ozTarih').value.split('-'),ad=el('ozAd').value.trim();
+  if(p.length!==3||!ad){alert('Tarihi ve günün adını yazın.');return}
+  kisisel.push({a:+p[1],g:+p[2],ad:ad});el('ozAd').value='';kaydet();benimListe();
+}
+function getir(url,tamam){
+  var x=new XMLHttpRequest();
+  x.open('GET',url);
+  x.onload=function(){if(x.status===200)tamam(JSON.parse(x.responseText));else hata()};
+  x.onerror=hata;
+  x.send();
+}
+function hata(){el('durum').innerHTML='Hava durumu alınamadı. İnternet bağlantısını kontrol edin.'}
+function aciklama(k){
+  if(k===0)return 'Açık';
+  if(k<=2)return 'Parçalı bulutlu';
+  if(k===3)return 'Bulutlu';
+  if(k<=48)return 'Sisli';
+  if(k<=67)return 'Yağmurlu';
+  if(k<=77)return 'Karlı';
+  if(k<=82)return 'Sağanak yağışlı';
+  if(k<=86)return 'Kar sağanağı';
+  return 'Gök gürültülü';
+}
+function hava(){
+  el('yer').textContent=sehir.ad;
+  getir('https://api.open-meteo.com/v1/forecast?latitude='+sehir.lat+'&longitude='+sehir.lon+'&current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=6&hourly=temperature_2m,weather_code&forecast_hours=13',function(v){
+    var c=v.current,t=v.daily,h=v.hourly,i,m='',l='';
+    el('ikon').innerHTML=simge(c.weather_code);
+    el('derece').innerHTML=Math.round(c.temperature_2m)+'°';
+    el('durum').innerHTML=aciklama(c.weather_code)+', en yüksek '+Math.round(t.temperature_2m_max[0])+'°, en düşük '+Math.round(t.temperature_2m_min[0])+'°';
+    el('detay').innerHTML='Hissedilen '+Math.round(c.apparent_temperature)+'° &nbsp; Nem %'+c.relative_humidity_2m+' &nbsp; Rüzgâr '+Math.round(c.wind_speed_10m)+' km/sa<br>Gün doğumu '+t.sunrise[0].slice(11)+' &nbsp; Gün batımı '+t.sunset[0].slice(11);
+    for(i=3;i<h.time.length;i+=3)m+='<p>'+h.time[i].slice(11)+'<b>'+simge(h.weather_code[i])+'</b>'+Math.round(h.temperature_2m[i])+'°</p>';
+    el('saatlik').innerHTML=m;
+    for(i=1;i<t.time.length;i++){
+      var p=t.time[i].split('-'),g=new Date(p[0],p[1]-1,p[2]).getDay();
+      l+='<p><span>'+GUNLER[g]+'</span><b>'+simge(t.weather_code[i])+'</b><span>'+Math.round(t.temperature_2m_max[i])+'° <i>'+Math.round(t.temperature_2m_min[i])+'°</i></span></p>';
+    }
+    el('gunler').innerHTML=l;
+    el('ozHava').innerHTML=simge(c.weather_code)+' '+Math.round(c.temperature_2m)+'° '+temiz(sehir.ad);
+  });
+}
+function tamDurum(){return document.fullscreenElement||document.webkitFullscreenElement}
+function tamEkran(){
+  var k=document.documentElement;
+  if(tamDurum())(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else (k.requestFullscreen||k.webkitRequestFullscreen).call(k);
+}
+function tamYazi(){
+  if(tamDurum()&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});
+  el('tam').innerHTML=tamDurum()?'Tam ekrandan çık':'Tam ekran'}
+if(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)el('tam').hidden=false;
+document.addEventListener('fullscreenchange',tamYazi);
+document.addEventListener('webkitfullscreenchange',tamYazi);
+saat();hava();
+setInterval(hava,15*60*1000);
+setInterval(saat,1000);
+
+var no=0,x0=null,y0=0,sonDokunma=0;
+function git(n){
+  no=(n+3)%3;sonGecis=Date.now();
+  el('serit').style.transform='translateX('+(-100*no)+'%)';
+  var h='',adlar=['Saat','Hava durumu','Takvim'];
+  for(var i=0;i<3;i++)h+='<button class="'+(i===no?'secili':'')+'" onclick="git('+i+')">'+adlar[i]+'</button>';
+  el('noktalar').innerHTML=h;
+}
+function dokun(){sonDokunma=Date.now()}
+document.addEventListener('touchstart',function(e){dokun();x0=e.touches[0].clientX;y0=e.touches[0].clientY});
+document.addEventListener('touchend',function(e){
+  if(x0===null||el('ayar').style.display==='block')return;
+  var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))git(no+(dx<0?1:-1));
+});
+document.addEventListener('mousedown',dokun);
+document.addEventListener('keydown',function(e){
+  dokun();
+  if(e.target.tagName==='INPUT'||el('ayar').style.display==='block')return;
+  if(e.key==='ArrowRight')git(no+1);
+  if(e.key==='ArrowLeft')git(no-1);
+});
+setInterval(function(){
+  if(ayar.sure&&el('ayar').style.display!=='block'&&Date.now()-sonDokunma>30000&&Date.now()-sonGecis>=ayar.sure*1000&&document.activeElement.tagName!=='INPUT')git(no+1);
+},1000);
+git(0);
+if(!kurulu)ayarAc();
+</script>
+</body>
+</html>
