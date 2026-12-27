@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MuGöl">
 <title>MuGöl Bilgi Ekranı</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;600;800&display=swap');
@@ -169,7 +172,7 @@ function sakla(){try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){
 function renkDegis(){
 if((ayar.stil||'cam')!=='piksel'){var j=0;TEMALAR.forEach(function(m,n){if(m[0]===ayar.tema)j=n});var t=TEMALAR[(j+1)%TEMALAR.length];ayar.tema=t[0];sakla();gorunum(new Date().getHours());bildir('Tema: '+t[1]);return}
 var i=0;RENKLER.forEach(function(m,n){if(m[0]===(ayar.renk||'amber'))i=n});var m=RENKLER[(i+1)%RENKLER.length];ayar.renk=m[0];sakla();gorunum(new Date().getHours());saat();bildir('Retro rengi: '+m[1])}
-function bildir(m){var k=el('mesaj');k.textContent=m;k.style.display='block';clearTimeout(bildir.t);bildir.t=setTimeout(function(){k.style.display='none'},3000)}
+function bildir(m,sure){var k=el('mesaj');k.textContent=m;k.style.display='block';clearTimeout(bildir.t);bildir.t=setTimeout(function(){k.style.display='none'},sure||3000)}
 function temaSec(t){
   secTema=t;
   el('temalar').innerHTML=TEMALAR.map(function(m){return '<button type="button" class="'+(m[0]===t?'secili':'')+'" style="background:linear-gradient(155deg,'+m[2]+')" onclick="temaSec(\''+m[0]+'\')">'+m[1]+'</button>'}).join('');
@@ -332,25 +335,34 @@ function hava(){
     el('ozHava').innerHTML=simge(c.weather_code)+' '+Math.round(c.temperature_2m)+'° '+temiz(sehir.ad);
   });
 }
-function tamDurum(){return document.fullscreenElement||document.webkitFullscreenElement}
+function tamDurum(){return document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement||document.mozFullScreenElement||document.msFullscreenElement||document.webkitIsFullScreen}
+var uygulama=navigator.standalone||(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches));
 function sadeGorunum(a){document.documentElement.classList.toggle('dolu',a);tamYazi()}
+function olmadi(){
+  if(document.documentElement.classList.contains('dolu'))return;
+  sadeGorunum(true);
+  if(uygulama)return;
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  bildir(ios?'Tam ekran için Safari’de Paylaş, sonra “Ana Ekrana Ekle” deyin ve simgeden açın.':'Tam ekran için tarayıcı menüsünden “Ana ekrana ekle” deyin ve simgeden açın.',9000);
+}
 function tamEkran(){
-  var k=document.documentElement;
-  if(tamDurum()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  var k=document.documentElement,d=document;
+  if(tamDurum()){var cik=d.exitFullscreen||d.webkitExitFullscreen||d.webkitCancelFullScreen||d.mozCancelFullScreen||d.msExitFullscreen;if(cik)cik.call(d);return}
   if(k.classList.contains('dolu')){sadeGorunum(false);return}
-  var iste=k.requestFullscreen||k.webkitRequestFullscreen;
-  if(!iste){sadeGorunum(true);return}
-  try{var soz=iste.call(k);if(soz&&soz.catch)soz.catch(function(){sadeGorunum(true)})}catch(e){sadeGorunum(true)}
-  setTimeout(function(){if(!tamDurum())sadeGorunum(true)},700);
+  var iste=k.requestFullscreen||k.webkitRequestFullscreen||k.webkitRequestFullScreen||k.mozRequestFullScreen||k.msRequestFullscreen;
+  if(!iste){olmadi();return}
+  try{var soz=iste.call(k);if(soz&&soz.catch)soz.catch(olmadi)}catch(e){olmadi()}
+  setTimeout(function(){if(!tamDurum())olmadi()},1200);
 }
 function tamYazi(){
   var dolu=tamDurum()||document.documentElement.classList.contains('dolu');
   el('tam').innerHTML=dolu?'Çık':'Tam ekran';
   if(tamDurum()&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});
 }
+['webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(o){document.addEventListener(o,tamYazi)});
 el('tam').hidden=false;
 document.addEventListener('fullscreenchange',tamYazi);
-document.addEventListener('webkitfullscreenchange',tamYazi);
+
 saat();hava();
 setInterval(hava,15*60*1000);
 setInterval(saat,1000);
