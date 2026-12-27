@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>MuGöl Bilgi Ekranı</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;600;800&family=Pixelify+Sans:wght@400;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#10263d;color:#f4f7fb;font-family:"Avenir Next","Segoe UI",Roboto,sans-serif;min-height:100vh;padding:3vw}
 body.sabah{background:linear-gradient(160deg,#24527a,#c9785d)}body.gunduz{background:linear-gradient(160deg,#0d4f8b,#2f8fbd)}body.aksam{background:linear-gradient(160deg,#2b2457,#a14a6b)}body.gece{background:linear-gradient(160deg,#050a18,#182544)}
@@ -147,10 +147,37 @@ body.kcok .sayfa *:not(#saat){font-weight:800!important}
 body.kcok #saat{font-weight:800}
 body.bkucuk .ic{zoom:.88}
 @media (orientation:landscape) and (max-height:600px){body.kkalin .hava,body.kcok .hava{zoom:.9}}
+body.ssade .kutu,body.sneon .kutu{box-shadow:none;background:none;border-color:transparent}
+body.sneon .kutu{border:2px solid var(--v);box-shadow:0 0 18px var(--v),inset 0 0 18px rgba(128,128,128,.25)}
+body.sneon #saat,body.sneon #derece,body.sneon h2{text-shadow:0 0 12px var(--v),0 0 30px var(--v)}
+body.skutu #saat{display:table;margin:0 auto 2vh;padding:0 4vmin;border-radius:5vmin;background:#10131c;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35);background-image:linear-gradient(transparent 49.4%,rgba(255,255,255,.18) 49.5%,transparent 50.6%)}
+#saat em{font-style:normal}
+#mod{position:fixed;top:2vmin;right:calc(2vmin + 220px);margin:0;opacity:.8;border-radius:99px}
+body.spiksel,body.spiksel *{font-family:'Pixelify Sans',monospace!important}
+body.spiksel .kutu,body.spiksel button,body.spiksel li,body.spiksel #tarih,body.spiksel #ozet span,body.spiksel #noktalar,body.spiksel #gunler p,body.spiksel td{border-radius:0!important}
+body.spiksel .kutu{border:4px solid var(--v);box-shadow:8px 8px 0 rgba(0,0,0,.45)}
+body.spiksel #saat{font-weight:700;text-shadow:.04em .04em 0 var(--v)}
+body.stelefon #saat{font-weight:800;line-height:.82;color:var(--v)}
+body.stelefon #saat span{display:block}body.stelefon #saat em,body.stelefon #selam,body.stelefon #cizgi{display:none}
+body.stelefon #saat span+em+span{opacity:.65}
+body.sgecemod{background:#000!important;color:#ff5a4d!important;--v:#ff5a4d}
+body.sgecemod .sayfa *,body.sgecemod>button,body.sgecemod #marka,body.sgecemod #noktalar button{color:#ff5a4d!important}
+body.sgecemod .kutu,body.sgecemod li,body.sgecemod #ozet span,body.sgecemod #noktalar{background:none!important;box-shadow:none!important}
+body.sgecemod #noktalar button.secili,body.sgecemod td.bugun{background:#5a140f!important}
+body.sgecemod #ikon,body.sgecemod #saatlik b,body.sgecemod #gunler b{filter:grayscale(1) brightness(.6)}
+@media (orientation:landscape) and (max-height:600px){body.stelefon #saat{font-size:29vh}body.stelefon #tarih{margin-top:2vh}#mod{top:6px;font-size:13px;padding:6px 10px}}
+#saat svg{display:block;margin:2vh auto;width:auto;height:.95em;max-width:100%;fill:var(--v)}
+body.spiksel{background:#120d02!important;color:#ffb627!important;--v:#ffb627}
+body.spiksel .sayfa *,body.spiksel>button,body.spiksel #marka,body.spiksel #noktalar button{color:#ffb627!important;font-family:Nunito,Roboto,sans-serif!important;font-weight:700!important;text-shadow:none!important}
+body.spiksel .kutu{border:2px solid #ffb627;box-shadow:none;background:none}
+body.spiksel li,body.spiksel #ozet span,body.spiksel #noktalar,body.spiksel #tarih{background:none;border:1px dashed #a87718!important;box-shadow:none}
+body.spiksel #noktalar button.secili,body.spiksel td.bugun{background:#ffb627!important;color:#120d02!important;text-shadow:none}
+.dolu #marka,.dolu #mod,.dolu #disli,.dolu #noktalar{display:none}.dolu #tam{right:2vmin;opacity:.3}
+body.spiksel td{font-size:1.05em}body.spiksel th,body.spiksel small{opacity:1}body.spiksel li,body.spiksel #ozet span,body.spiksel #noktalar,body.spiksel #tarih{border-style:solid!important}
+@media (orientation:landscape) and (max-height:600px){body.spiksel .hava{zoom:.9}}
 </style>
 </head>
 <body>
-<div id="cevir">MuGöl Bilgi Ekranı yatay kullanılır.<br>Telefonu yan çevirin.</div>
 <main id="serit">
 <section class="sayfa"><div class="ic"><div id="selam"></div><div id="saat">--:--</div>
 <div id="tarih"></div>
@@ -163,12 +190,14 @@ body.bkucuk .ic{zoom:.88}
 </main>
 <nav id="noktalar"></nav>
 <div id="marka">MuGöl Bilgi Ekranı</div>
+<button id="mod" onclick="modDegis()">Mod</button>
 <button id="tam" hidden onclick="tamEkran()">Tam ekran</button>
 <button id="disli" onclick="ayarAc()">Ayarlar</button>
 <div id="ayar"><div>
   <h2 style="font-size:24px">MuGöl Bilgi Ekranı</h2>
   <label>Şehir<input id="aSehir"></label>
   <label>Tema</label><div id="temalar"></div>
+  <label>Mod<select id="aStil" onchange="temaSec(secTema)"><option value="cam">Cam kartlar</option><option value="sade">Sade</option><option value="neon">Neon</option><option value="kutu">Kutulu saat</option><option value="piksel">Retro dijital</option><option value="telefon">Pixel telefon saati</option><option value="gecemod">Gece modu (kırmızı)</option></select></label>
   <label>Saat görünümü<select id="aSaat"><option value="ince">İnce</option><option value="kalin">Kalın</option></select></label>
   <label>Yazı kalınlığı<select id="aKalin" onchange="temaSec(secTema)"><option value="normal">Normal</option><option value="kalin">Kalın</option><option value="cok">Çok kalın</option></select></label>
   <label>Yazı boyutu<select id="aBoyut" onchange="temaSec(secTema)"><option value="normal">Normal</option><option value="kucuk">Küçük</option></select></label>
@@ -183,30 +212,45 @@ var TEMALAR=[["gok", "Gökyüzü", "#14639e,#c9785d"], ["gece2", "Gece mavisi", 
 function temaSec(t){
   secTema=t;
   el('temalar').innerHTML=TEMALAR.map(function(m){return '<button type="button" class="'+(m[0]===t?'secili':'')+'" style="background:linear-gradient(155deg,'+m[2]+')" onclick="temaSec(\''+m[0]+'\')">'+m[1]+'</button>'}).join('');
-  document.body.className=(t==='gok'?'gunduz':t)+' '+el('aSaat').value+' k'+el('aKalin').value+' b'+el('aBoyut').value;
+  document.body.className=(t==='gok'?'gunduz':t)+' '+el('aSaat').value+' k'+el('aKalin').value+' b'+el('aBoyut').value+' s'+el('aStil').value;
 }
 function simge(k){return k===0?'☀️':k<=2?'⛅':k===3?'☁️':k<=48?'🌫️':k<=67?'🌧️':k<=77?'❄️':k<=82?'🌦️':k<=86?'🌨️':'⛈️'}
 var ayar={tema:'gok',saat:'ince',sure:10},kurulu=false,sonGecis=Date.now();
 try{var k=JSON.parse(localStorage.getItem('ayar'));if(k){ayar=k;kurulu=true}}catch(e){}
 function gorunum(h){
   var t=ayar.tema==='gok'?(h<6?'gece':h<11?'sabah':h<17?'gunduz':h<21?'aksam':'gece'):ayar.tema;
-  document.body.className=t+' '+ayar.saat+' k'+(ayar.kalinlik||'normal')+' b'+(ayar.boyut||'normal');
+  document.body.className=t+' '+ayar.saat+' k'+(ayar.kalinlik||'normal')+' b'+(ayar.boyut||'normal')+' s'+(ayar.stil||'cam');
 }
 function benimListe(){
   el('benim').innerHTML=kisisel.map(function(k,i){return '<li class="kisisel"><span>'+temiz(k.ad)+', '+k.g+' '+AYLAR[k.a-1]+'</span><button onclick="cikar('+i+')">Sil</button></li>'}).join('');
 }
 function cikar(i){kisisel.splice(i,1);kaydet();benimListe()}
+var MODLAR={cam:'Cam kartlar',sade:'Sade',neon:'Neon',kutu:'Kutulu saat',piksel:'Retro',telefon:'Pixel saati',gecemod:'Gece modu'};
+function modDegis(){
+  var k=Object.keys(MODLAR);
+  ayar.stil=k[(k.indexOf(ayar.stil||'cam')+1)%k.length];
+  try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){}
+  gorunum(new Date().getHours());saat();
+  el('mod').innerHTML='Mod: '+MODLAR[ayar.stil];
+  clearTimeout(modDegis.t);modDegis.t=setTimeout(function(){el('mod').innerHTML='Mod'},2000);
+}
+var RAKAM={'0':'01110100011001110101110011000101110','1':'00100011000010000100001000010001110','2':'01110100010000100010001000100011111','3':'11110000010000101110000010000111110','4':'00010001100101010010111110001000010','5':'11111100001111000001000011000101110','6':'00110010001000011110100011000101110','7':'11111000010001000100010000100001000','8':'01110100011000101110100011000101110','9':'01110100011000101111000010001001100',':':'00000001000010000000001000010000000'};
+function retroSaat(m){
+  var s='<svg viewBox="0 0 290 70" role="img" aria-label="'+m+'">';
+  for(var c=0;c<m.length;c++)for(var i=0;i<35;i++)s+='<rect x="'+(c*60+i%5*10)+'" y="'+(Math.floor(i/5)*10)+'" width="8.6" height="8.6" opacity="'+(RAKAM[m[c]][i]==='1'?1:.09)+'"/>';
+  return s+'</svg>';
+}
 function ayarAc(){
   el('aSehir').value=sehir.ad;
-  el('aSaat').value=ayar.saat;el('aKalin').value=ayar.kalinlik||'normal';el('aBoyut').value=ayar.boyut||'normal';temaSec(ayar.tema);el('aSure').value=ayar.sure;
+  el('aSaat').value=ayar.saat;el('aKalin').value=ayar.kalinlik||'normal';el('aBoyut').value=ayar.boyut||'normal';el('aStil').value=ayar.stil||'cam';temaSec(ayar.tema);el('aSure').value=ayar.sure;
   benimListe();el('ayar').style.display='block';
 }
 function ayarKaydet(){
-  ayar={tema:secTema,kalinlik:el('aKalin').value,boyut:el('aBoyut').value,saat:el('aSaat').value,sure:+el('aSure').value};
+  ayar={tema:secTema,kalinlik:el('aKalin').value,boyut:el('aBoyut').value,stil:el('aStil').value,saat:el('aSaat').value,sure:+el('aSure').value};
   try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){}
   gorunum(new Date().getHours());
   var ad=el('aSehir').value.trim();
-  function kapat(){el('ayar').style.display='none';git(0)}
+  function kapat(){el('ayar').style.display='none';saat();git(0)}
   if(!ad||ad===sehir.ad){kapat();return}
   getir('https://geocoding-api.open-meteo.com/v1/search?count=1&language=tr&name='+encodeURIComponent(ad),function(v){
     if(!v.results){alert('Şehir bulunamadı. Yazımı kontrol edin.');return}
@@ -224,7 +268,8 @@ function el(i){return document.getElementById(i)}
 function iki(n){return (n<10?'0':'')+n}
 function saat(){
   var d=new Date(),h=d.getHours();
-  el('saat').innerHTML=iki(h)+':'+iki(d.getMinutes());
+  if(document.body.classList.contains('spiksel'))el('saat').innerHTML=retroSaat(iki(h)+':'+iki(d.getMinutes()));
+  else el('saat').innerHTML='<span>'+iki(h)+'</span><em>:</em><span>'+iki(d.getMinutes())+'</span>';
   el('selam').innerHTML=h<6?'İyi geceler':h<11?'Günaydın':h<18?'İyi günler':h<22?'İyi akşamlar':'İyi geceler';
   document.querySelector('#cizgi i').style.width=d.getSeconds()/0.59+'%';
   el('tarih').innerHTML=d.getDate()+' '+AYLAR[d.getMonth()]+' '+d.getFullYear()+', '+GUNLER[d.getDay()];
@@ -319,15 +364,22 @@ function hava(){
   });
 }
 function tamDurum(){return document.fullscreenElement||document.webkitFullscreenElement}
+function sadeGorunum(a){document.documentElement.classList.toggle('dolu',a);tamYazi()}
 function tamEkran(){
   var k=document.documentElement;
-  if(tamDurum())(document.exitFullscreen||document.webkitExitFullscreen).call(document);
-  else (k.requestFullscreen||k.webkitRequestFullscreen).call(k);
+  if(tamDurum()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  if(k.classList.contains('dolu')){sadeGorunum(false);return}
+  var iste=k.requestFullscreen||k.webkitRequestFullscreen;
+  if(!iste){sadeGorunum(true);return}
+  try{var soz=iste.call(k);if(soz&&soz.catch)soz.catch(function(){sadeGorunum(true)})}catch(e){sadeGorunum(true)}
+  setTimeout(function(){if(!tamDurum())sadeGorunum(true)},700);
 }
 function tamYazi(){
+  var dolu=tamDurum()||document.documentElement.classList.contains('dolu');
+  el('tam').innerHTML=dolu?'Çık':'Tam ekran';
   if(tamDurum()&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});
-  el('tam').innerHTML=tamDurum()?'Tam ekrandan çık':'Tam ekran'}
-if(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)el('tam').hidden=false;
+}
+el('tam').hidden=false;
 document.addEventListener('fullscreenchange',tamYazi);
 document.addEventListener('webkitfullscreenchange',tamYazi);
 saat();hava();
@@ -361,6 +413,16 @@ setInterval(function(){
 },1000);
 git(0);
 if(!kurulu)ayarAc();
+// Telefon dik tutulursa ekranı yan döndürülmüş olarak gösterir
+var donuk=null;
+function yatayTut(){
+  var dik=window===window.parent&&innerHeight>innerWidth&&innerWidth<=600;
+  if(dik){
+    if(!donuk){donuk=document.createElement('iframe');donuk.setAttribute('allowfullscreen','');donuk.src=location.href;document.body.appendChild(donuk)}
+    donuk.style.cssText='position:fixed;top:0;left:'+innerWidth+'px;width:'+innerHeight+'px;height:'+innerWidth+'px;border:0;z-index:20;transform-origin:0 0;transform:rotate(90deg)';
+  }else if(donuk){location.reload()}
+}
+addEventListener('resize',yatayTut);yatayTut();
 </script>
 </body>
 </html>
