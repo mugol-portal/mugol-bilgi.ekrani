@@ -153,22 +153,15 @@ body.sanalog #saat svg{width:54vmin;height:54vmin}
 body.knormal .sayfa *:not(#saat){font-weight:400}
 #marka{top:8px;left:8px;width:13vmin;height:13vmin;min-width:46px;min-height:46px;max-width:none;opacity:1;display:block;pointer-events:none}
 .bos #marka{opacity:1;visibility:visible}.dolu #marka{display:block}
-#manzara{position:fixed;top:0;bottom:0;left:0;right:0;z-index:-1;display:none;pointer-events:none}
-#manzara i{position:absolute;top:0;bottom:0;left:0;right:0;background:center/cover no-repeat;opacity:0;transition:opacity 2s}
-#manzara i.gorunur{opacity:1}
-.manzarali #manzara{display:block}
-.manzarali body{color:#fff;--v:#ffd98a;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-.manzarali body .kutu{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.15)}
-.manzarali body.skagit .kutu{background:#fffdf7;color:#1d1b16;--v:#b3261e;text-shadow:none}
-.manzarali body.skagit #tarih{border-color:#fff}
-.manzarali body.acik td.ozel,.manzarali body.acik td.bugun{color:#ffd166}
-.manzarali body.acik td.bugun{color:#14213d;text-shadow:none}
-.manzarali body.acik td.resmi{color:#ff9d9d}.manzarali body.acik td.kisisel{color:#8ff0c4}.manzarali body.acik td.dini{color:#9fe8ff}
-.manzarali body.acik #noktalar button.secili{color:#14213d;text-shadow:none}
+#ozet,#bugun{display:none!important}
+@media (orientation:landscape) and (min-aspect-ratio:8/5){
+.sayfa #saat{font-size:min(60vmin,29vw)}
+.sayfa #selam,.sayfa #tarih{font-size:min(9.5vmin,5vw)}
+body.sanalog #saat svg{width:min(68vmin,42vw);height:min(68vmin,42vw)}
+}
 </style>
 </head>
 <body>
-<div id="manzara"><i></i><i></i></div>
 <main id="serit">
 <section class="sayfa"><div class="ic"><div id="selam"></div><div id="saat">--:--</div>
 <div id="tarih"></div>
@@ -188,7 +181,6 @@ body.knormal .sayfa *:not(#saat){font-weight:400}
   <h2 style="font-size:24px">MuGöl Bilgi Ekranı</h2>
   <label>Şehir<input id="aSehir"></label>
   <label>Tema</label><div id="temalar"></div>
-  <label>Arka plan<select id="aArka"><option value="manzara">Manzaralı</option><option value="yok">Düz (manzarasız)</option></select></label>
   <label>Mod<select id="aStil" onchange="temaSec(secTema)"><option value="cam">Cam kartlar</option><option value="sade">Sade</option><option value="neon">Neon</option><option value="kutu">Kutulu saat</option><option value="piksel">Retro dijital</option><option value="analog">Analog kadran</option><option value="tabela">İstasyon tabelası</option><option value="kagit">Takvim yaprağı</option><option value="afis">Afiş</option><option value="telefon">Pixel telefon saati</option><option value="gecemod">Gece modu (kırmızı)</option></select></label>
   <label>Retro rengi</label><div id="renkler"></div>
   <label>Saat görünümü<select id="aSaat"><option value="ince">İnce</option><option value="kalin">Kalın</option></select></label>
@@ -254,16 +246,16 @@ function analogSaat(d){
   return s+'<circle cx="100" cy="100" r="5" fill="var(--v)"/></svg>';
 }
 function ayarAc(){
-  el('aSehir').value=sehir.ad;el('aArka').value=ayar.arka||'manzara';el('aSes').value=ayar.ses||'kapali';secRenk=ayar.renk||'amber';renkCiz();
+  el('aSehir').value=sehir.ad;el('aSes').value=ayar.ses||'kapali';secRenk=ayar.renk||'amber';renkCiz();
   el('aSaat').value=ayar.saat;el('aKalin').value=ayar.kalinlik||'kalin';el('aBoyut').value=ayar.boyut||'normal';el('aStil').value=ayar.stil||'cam';temaSec(ayar.tema);el('aSure').value=ayar.sure;
   benimListe();el('ayar').style.display='block';
 }
 function ayarKaydet(){
-  ayar={v2:1,v3:1,arka:el('aArka').value,ses:el('aSes').value,renk:secRenk,tema:secTema,kalinlik:el('aKalin').value,boyut:el('aBoyut').value,stil:el('aStil').value,saat:el('aSaat').value,sure:+el('aSure').value};
+  ayar={v2:1,v3:1,ses:el('aSes').value,renk:secRenk,tema:secTema,kalinlik:el('aKalin').value,boyut:el('aBoyut').value,stil:el('aStil').value,saat:el('aSaat').value,sure:+el('aSure').value};
   try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){}
   gorunum(new Date().getHours());
   var ad=el('aSehir').value.trim();
-  function kapat(){el('ayar').style.display='none';manzara();saat();git(0);sonDokunma=0;if(sesAcik()){sesHazir=true;soyle('Sesli okuma açık. Saat başlarında okuyacağım.')}if(ayar.ses==='acik'&&!window.speechSynthesis)bildir('Bu tarayıcı sesli okumayı desteklemiyor.')}
+  function kapat(){el('ayar').style.display='none';saat();git(0);sonDokunma=0;if(sesAcik()){sesHazir=true;soyle('Sesli okuma açık. Saat başlarında okuyacağım.')}if(ayar.ses==='acik'&&!window.speechSynthesis)bildir('Bu tarayıcı sesli okumayı desteklemiyor.')}
   if(!ad||ad===sehir.ad){kapat();return}
   getir('https://geocoding-api.open-meteo.com/v1/search?count=1&language=tr&name='+encodeURIComponent(ad),function(v){
     if(!v.results){bildir('Şehir bulunamadı. Yazımı kontrol edin.');return}
@@ -419,7 +411,7 @@ function havaGoster(v,zaman){
     el('saatlik').innerHTML=m;
     for(i=1;i<t.time.length;i++){
       var p=t.time[i].split('-'),g=new Date(p[0],p[1]-1,p[2]).getDay();
-      l+='<p><span>'+p[2]+'.'+p[1]+'.'+p[0]+'</span><b>'+simge(t.weather_code[i])+'</b><span>'+Math.round(t.temperature_2m_max[i])+'° <i>'+Math.round(t.temperature_2m_min[i])+'°</i></span></p>';
+      l+='<p><span>'+GUNLER[g]+'</span><b>'+simge(t.weather_code[i])+'</b><span>'+Math.round(t.temperature_2m_max[i])+'° <i>'+Math.round(t.temperature_2m_min[i])+'°</i></span></p>';
     }
     el('gunler').innerHTML=l;
     el('ozHava').innerHTML=simge(c.weather_code)+' '+Math.round(c.temperature_2m)+'° '+temiz(sehir.ad);
@@ -458,36 +450,6 @@ function tamYazi(){
 ['webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(o){document.addEventListener(o,tamYazi)});
 el('tam').hidden=false;
 document.addEventListener('fullscreenchange',tamYazi);
-
-var resimler={},katman=0,gosterilen='';
-// sabah.jpg, sabah2.jpg ... sabah6.jpg: bulunanlar 5 dakikada bir sırayla döner
-function manzara(){
-  var h=new Date().getHours(),ad=h<6?'gece':h<11?'sabah':h<17?'gunduz':h<21?'aksam':'gece';
-  var k=document.documentElement.classList;
-  if(ayar.arka==='yok'||ayar.stil==='gecemod'){k.remove('manzarali');return}
-  var hazir=[];
-  for(var n=1;n<=6;n++){
-    var dosya=ad+(n>1?n:'')+'.jpg',r=resimler[dosya];
-    if(!r||(r.hata&&Date.now()-r.z>6e5))yukleResim(dosya);
-    if(resimler[dosya].hazir)hazir.push(dosya);
-  }
-  if(!hazir.length){k.remove('manzarali');return}
-  var sec=hazir[Math.floor(Date.now()/3e5)%hazir.length];
-  if(gosterilen!==sec){
-    var i=document.querySelectorAll('#manzara i');
-    i[katman].classList.remove('gorunur');katman=1-katman;
-    i[katman].style.backgroundImage='linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.45)),url('+sec+')';
-    i[katman].classList.add('gorunur');gosterilen=sec;
-  }
-  k.add('manzarali');
-}
-function yukleResim(dosya){
-  var r=resimler[dosya]={z:Date.now()},img=new Image();
-  img.onload=function(){r.hazir=true};
-  img.onerror=function(){r.hata=true};
-  img.src=dosya;
-}
-setInterval(manzara,1000);
 
 saat();kayitliHava();hava();diniAl();
 setInterval(diniAl,6*36e5);
