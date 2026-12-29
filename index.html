@@ -14,6 +14,24 @@
 <meta name="theme-color" content="#081430">
 <title>MuGöl Bilgi Ekranı</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;600;800&amp;family=Poppins:wght@200;400;600;800&amp;family=Roboto:wght@200;400;600;800&amp;family=Oswald:wght@200;400;600;700&amp;family=Merriweather:wght@300;400;700;900&amp;display=swap" media="print" onload="this.media='all'">
+<script>
+// Her zaman yatay: dokunmatik cihazda sayfa bir çerçevede açılır, ekran dik ise çerçeve 90° döndürülür
+if(window.self===window.top&&navigator.maxTouchPoints>0){
+  document.write('<body style="margin:0;background:#000;overflow:hidden"><iframe id="yatay" allow="fullscreen; autoplay; screen-wake-lock; geolocation" allowfullscreen style="position:fixed;border:0;transform-origin:0 0"></iframe>');
+  (function(){
+    var f=document.getElementById('yatay');
+    function duzen(){
+      var g=window.innerWidth,y=window.innerHeight,dik=y>g;
+      f.style.width=(dik?y:g)+'px';f.style.height=(dik?g:y)+'px';
+      f.style.left=(dik?g:0)+'px';f.style.top='0';
+      f.style.transform=dik?'rotate(90deg)':'none';
+    }
+    window.addEventListener('resize',duzen);duzen();
+    f.src=location.href;
+  })();
+  document.write('<plaintext style="display:none">');
+}
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
@@ -153,7 +171,7 @@ body.knormal .sayfa *:not(#saat){font-weight:400}
 body.sanalog #saat svg{width:min(68vmin,42vw);height:min(68vmin,42vw)}
 }
 #renkEtiket,#renkler{display:none}
-body.ssade #selam,body.ssade #saat small{display:none}
+body.ssade #saat small{display:none}
 body.shalka #saat{letter-spacing:0;line-height:1}
 body.shalka #saat svg{width:min(66vmin,80vw);height:min(66vmin,80vw);margin:1vmin auto;fill:none}
 body.scam .sayfa:first-child .ic{width:auto;padding:2vmin 6vmin 3vmin;background:rgba(255,255,255,.1);border:1px solid rgba(128,128,128,.25);border-radius:6vmin;box-shadow:0 2vmin 6vmin rgba(0,0,0,.18)}
@@ -417,6 +435,48 @@ html.manzarali body:not(.spiksel):not(.sgecemod) #arka{display:block}
 html.manzarali body:not(.spiksel):not(.sgecemod) .kutu,html.manzarali body:not(.spiksel):not(.sgecemod) .sayfa:first-child .ic{background:rgba(10,16,30,.45)!important}
 html.manzarali body:not(.spiksel):not(.sgecemod) .sayfa :is(#selam,#tarih,h2,h3){color:#fff!important}
 .dolu #manzaraDugme,.dolu #resimDugme{display:none}
+html body .sayfa #hos{margin:auto;align-self:center;height:auto}
+html body .sayfa #hos strong{display:block;font-size:min(15vmin,11vw);line-height:1.15;color:var(--v)}
+html body .sayfa #hos b{display:block;font-size:min(11vmin,8vw);margin-top:3vmin;overflow-wrap:anywhere}
+
+html body .sayfa .ic.tumBayram{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1.2vmin;width:100%;max-width:none;height:100%;margin:0}
+.tumBayram div{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;overflow:hidden;padding:.5vmin;line-height:1.15;border:2px solid var(--v);border-radius:3vmin;background:rgba(128,128,128,.18)}
+.manzarali .tumBayram div{background:rgba(0,0,0,.45);color:#fff}
+.tumBayram span{font-size:11vmin}
+.tumBayram strong{font-size:min(6vmin,3vw)}
+.tumBayram small{font-size:min(4.4vmin,2.4vw);opacity:.8}
+.tumBayram em{font-style:normal;font-weight:800;font-size:min(7vmin,3.6vw);color:var(--v)}
+.manzarali .tumBayram em{color:#ffd98a}
+html body .sayfa #bayram2{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .sayfa #hos em{display:block;font-style:normal;font-weight:800;font-size:min(12vmin,9vw);color:var(--v);margin-bottom:2vmin}
+
+html body .sayfa #selam{display:none}
+svg.ik{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none}
+/* Saat sayfası: saat ve tarih tam ortada, koyu kutu içeriğe göre küçük */
+html body #serit .sayfa:first-child .ic{height:auto;width:fit-content;max-width:100%;margin:auto;justify-content:center;text-align:center;padding:3vmin 6vmin 4vmin}
+html body:not(.sanalog):not(.shalka):not(.stelefon) #serit .sayfa:first-child #saat{float:none;width:auto;margin:0 auto;font-size:min(52vmin,25vw);line-height:1}
+html body #serit .sayfa:first-child #tarih{margin:2vmin 0 0;font-size:min(10.5vmin,5.4vw)}
+/* Namaz vakitleri */
+#vCubuk{width:80%;height:2.2vmin;margin-top:2.5vmin;border-radius:9vmin;background:rgba(255,255,255,.16);overflow:hidden;flex:none}
+#vCubuk i{display:block;height:100%;width:0;background:#e8b84a;border-radius:9vmin}
+html body .sayfa #vSayac{padding-top:3vmin;padding-bottom:3vmin}
+html body #vSayac.yakin b{color:#ff8a65}
+html body #vSayac.yakin #vCubuk i{background:#ff7043}
+html body .sayfa #vListe div{align-items:center;padding:1vmin;min-height:0}
+#vListe svg.ik{font-size:8vmin;margin-bottom:.5vmin}
+html.manzarali body:not(.spiksel):not(.sgecemod) .sayfa #vListe div:not(.sira){background:rgba(10,16,30,.62);color:#fff}
+html body .sayfa #vListe div.gecti{opacity:.55}
+/* Hoş geldiniz: yazı altta ve küçük, manzara açıkta */
+#arka::after{transition:background-color 1s}
+html.manzarali.hosta #arka::after{background:rgba(0,0,0,.08)}
+html.manzarali body .sayfa #hos{margin:auto;align-self:center}
+html.manzarali body .sayfa #hos em{font-size:min(9vmin,6.5vw);margin-bottom:0}
+html.manzarali body .sayfa #hos strong{font-size:min(13vmin,9vw)}
+html.manzarali body .sayfa #hos b{font-size:min(9vmin,6.5vw);margin-top:0;color:#fff}
+
+html.manzarali body .sayfa #hos em{color:#ffd98a}
+html.manzarali body .sayfa #hos strong{color:#fff}
+html.manzarali body .sayfa #hos :is(em,strong,b){text-shadow:0 1px 3px #000,0 0 18px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -431,9 +491,11 @@ html.manzarali body:not(.spiksel):not(.sgecemod) .sayfa :is(#selam,#tarih,h2,h3)
 </div></div></section>
 <section class="sayfa"><div class="ic"><div id="kareler">Hava durumu bekleniyor</div></div></section>
 <section class="sayfa"><div class="ic"><div class="iki"><div class="kutu"><h2 id="ay"></h2><div id="hafta"></div><div id="takvim"></div></div><div class="kutu"><h2>Yaklaşan günler</h2><ul id="liste"></ul></div></div></div></section>
-<section class="sayfa"><div class="ic"><div class="iki bayram"><div class="kutu"><h2>🇹🇷 Milli bayramlar</h2><ul id="bMilli"></ul></div><div class="kutu"><h2>🌙 Dini günler</h2><ul id="bDini"></ul></div></div></div></section>
+<section class="sayfa"><div class="ic tumBayram" id="bayram1"></div></section>
+<section class="sayfa"><div class="ic tumBayram" id="bayram2"></div></section>
 <section class="sayfa"><div class="ic"><div class="iki mev"><div class="kutu"><div id="mevsimIkon"></div><div id="mevsimAd"></div><div id="mevsimKalan"></div></div><div class="kutu"><ul id="mevsimler"></ul></div></div></div></section>
-<section class="sayfa"><div class="ic"><div id="vakit"><div id="vSayac"><span>Sonraki vakit</span><strong id="vAd">…</strong><b id="vKalan">--:--:--</b><em id="vHedef"></em><small id="vHicri"></small></div><div id="vSag"><h2 id="vBaslik">Namaz vakitleri</h2><div id="vListe"></div><p id="vDurum" role="status"></p><p class="vUyari">⚠️ Vakitlerde sapma olabilir, resmi kaynakla karşılaştırınız: <a href="https://namazvakitleri.diyanet.gov.tr/tr-TR" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:.3em .2em">Diyanet</a></p></div></div></div></section>
+<section class="sayfa"><div class="ic"><div id="vakit"><div id="vSayac"><span>Sonraki vakit</span><strong id="vAd">…</strong><b id="vKalan">--:--:--</b><em id="vHedef"></em><div id="vCubuk" role="progressbar" aria-label="Vaktin ne kadarı geçti"><i></i></div><small id="vHicri"></small></div><div id="vSag"><h2 id="vBaslik">Namaz vakitleri</h2><div id="vListe"></div><p id="vDurum" role="status"></p><p class="vUyari"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc233" d="M12 2l11 20H1z"/><path d="M12 9v6M12 18.5v.1" fill="none" stroke="#2b2200" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Vakitlerde sapma olabilir, resmi kaynakla karşılaştırınız: <a href="https://namazvakitleri.diyanet.gov.tr/tr-TR" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:.3em .2em">Diyanet</a></p></div></div></div></section>
+<section class="sayfa"><div class="ic" id="hos"><em id="hosSelam"></em><strong>Hoş geldiniz</strong><b id="hosAd"></b></div></section>
 </main>
 <div id="serit2" role="status"><span></span></div>
 <nav id="noktalar"></nav>
@@ -457,6 +519,7 @@ html.manzarali body:not(.spiksel):not(.sgecemod) .sayfa :is(#selam,#tarih,h2,h3)
   <label>Yazı kalınlığı<select id="aKalin" onchange="temaSec(secTema)"><option value="kalin">Kalın</option><option value="normal">Normal</option><option value="cok">Çok kalın</option></select></label>
   <label>Yazı boyutu<select id="aBoyut" onchange="temaSec(secTema)"><option value="normal">Normal</option><option value="kucuk">Küçük</option></select></label>
   <label>Sayfa geçişi<select id="aSure"><option value="5">5 saniyede bir</option><option value="10">10 saniyede bir</option><option value="15">15 saniyede bir</option><option value="30">30 saniyede bir</option><option value="60">Dakikada bir</option><option value="0">Yalnızca elle</option></select></label>
+  <label>Misafir adı (boş bırakılabilir)<input id="aHosAd" maxlength="40" placeholder="Örn. Ayşe Teyze"></label>
   <label>Manzara arka planı<select id="aManzara"><option value="acik">Açık</option><option value="kapali">Kapalı</option></select></label>
   <fieldset class="secim"><legend>Gösterilecek sayfalar</legend><div id="aSayfalar"></div></fieldset>
   <fieldset class="secim"><legend>Logoya basınca çıkan düğmeler</legend><div id="aTuslar"></div><small>Ayarlar düğmesi hep görünür.</small></fieldset>
@@ -482,7 +545,10 @@ function temaSec(t){
   el('temalar').innerHTML=TEMALAR.map(function(m){return '<button type="button" class="'+(m[0]===t?'secili':'')+'" style="background:linear-gradient(155deg,'+m[2]+')" onclick="temaSec(\''+m[0]+'\')">'+m[1]+'</button>'}).join('');
   document.body.className=(t==='gok'?'gunduz':t)+' '+el('aSaat').value+' k'+el('aKalin').value+' b'+el('aBoyut').value+' s'+el('aStil').value+' r'+secRenk+acikSinif(t,el('aStil').value);
 }
-function simge(k){return k===0?'☀️':k<=2?'⛅':k===3?'☁️':k<=48?'🌫️':k<=67?'🌧️':k<=77?'❄️':k<=82?'🌦️':k<=86?'🌨️':'⛈️'}
+// Simgeler: emoji yerine satır içi SVG
+var IKON={dogus:'<path fill="#ffc233" d="M6 18a6 6 0 0 1 12 0z"/><path d="M2 21h20M12 9V3M9 6l3-3 3 3M4.5 12l2 2M19.5 12l-2 2" fill="none" stroke="#ffc233" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',batis:'<path fill="#ff8a4c" d="M6 18a6 6 0 0 1 12 0z"/><path d="M2 21h20M12 3v6M9 6l3 3 3-3M4.5 12l2 2M19.5 12l-2 2" fill="none" stroke="#ff8a4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',gece:'<path fill="#ffd24d" d="M11 4a9 9 0 1 0 9 12 7.500 7.500 0 0 1-9-12z"/><path fill="#fff" d="M17 3l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/>',gunes:'<circle cx="12" cy="12" r="5" fill="#ffc233"/><path d="M18.3 12.0L21.6 12.0M16.5 16.5L18.8 18.8M12.0 18.3L12.0 21.6M7.5 16.5L5.2 18.8M5.7 12.0L2.4 12.0M7.5 7.5L5.2 5.2M12.0 5.7L12.0 2.4M16.5 7.5L18.8 5.2" stroke="#ffc233" stroke-width="1.6" stroke-linecap="round"/>',az:'<circle cx="15.5" cy="8" r="3.8" fill="#ffc233"/><path d="M20.6 8.0L22.9 8.0M19.1 11.6L20.7 13.2M15.5 13.1L15.5 15.4M11.9 11.6L10.3 13.2M10.4 8.0L8.1 8.0M11.9 4.4L10.3 2.8M15.5 2.9L15.5 0.6M19.1 4.4L20.7 2.8" stroke="#ffc233" stroke-width="1.6" stroke-linecap="round"/><path transform="translate(-1.5 2)" fill="#dfe7ef" d="M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 11a4 4 0 0 1-.5 8z"/>',bulut:'<path fill="#dfe7ef" d="M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 11a4 4 0 0 1-.5 8z"/>',sis:'<path fill="#dfe7ef" d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1-.3 7z"/><path d="M4 18h16M7 21.5h10" fill="none" stroke="#aebccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',yagmur:'<path fill="#dfe7ef" d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1-.3 7z"/><path d="M8 17.5l-1 3M13 17.5l-1 3M18 17.5l-1 3" fill="none" stroke="#4db2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',saganak:'<circle cx="16" cy="6" r="3" fill="#ffc233"/><path d="M20.3 6.0L22.0 6.0M19.0 9.0L20.2 10.2M16.0 10.3L16.0 12.0M13.0 9.0L11.8 10.2M11.7 6.0L10.0 6.0M13.0 3.0L11.8 1.8M16.0 1.7L16.0 0.0M19.0 3.0L20.2 1.8" stroke="#ffc233" stroke-width="1.6" stroke-linecap="round"/><path fill="#dfe7ef" d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1-.3 7z"/><path d="M8 17.5l-1 3M13 17.5l-1 3M18 17.5l-1 3" fill="none" stroke="#4db2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',kar:'<path fill="#dfe7ef" d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1-.3 7z"/><path d="M8 18v.1M12 21v.1M16 18v.1" fill="none" stroke="#bfe4ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',karsag:'<circle cx="16" cy="6" r="3" fill="#ffc233"/><path d="M20.3 6.0L22.0 6.0M19.0 9.0L20.2 10.2M16.0 10.3L16.0 12.0M13.0 9.0L11.8 10.2M11.7 6.0L10.0 6.0M13.0 3.0L11.8 1.8M16.0 1.7L16.0 0.0M19.0 3.0L20.2 1.8" stroke="#ffc233" stroke-width="1.6" stroke-linecap="round"/><path fill="#dfe7ef" d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1-.3 7z"/><path d="M8 18v.1M12 21v.1M16 18v.1" fill="none" stroke="#bfe4ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',firtina:'<path fill="#dfe7ef" d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1-.3 7z"/><path fill="#ffc233" d="M13 14l-5 6h3.5L10 24l6-7h-3.5l2-3z"/>',filiz:'<path d="M12 22V11" fill="none" stroke="#4caf50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#6fd06f" d="M12 13C5 13 4 8 4 5c5 0 8 2 8 8zm0-2c0-6 3-9 8-9 0 5-2 9-8 9z"/>',yaprak:'<path fill="#e8893a" d="M4 20C3 10 10 3 21 3c0 11-6 18-17 17z"/><path d="M3 21L14 10" fill="none" stroke="#8a4b1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',tane:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" fill="none" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',mum:'<path fill="#ffb02e" d="M12 1c3 3.5 3.5 5 2.5 6.5a3 3 0 0 1-5 0C8.5 6 9 4.5 12 1z"/><rect x="8" y="10" width="8" height="13" rx="1.5" fill="#f2ead8"/>',hilal:'<path fill="#ffd24d" d="M15 2a10.5 10.5 0 1 1-12 15 9 9 0 0 0 12-15z"/>',cami:'<path fill="#e9b949" d="M7 22v-8c0-3 3-4.5 5-6.5 2 2 5 3.5 5 6.5v8zM2 22V8l1.5-4L5 8v14zm17 0V8l1.5-4L22 8v14z"/><path d="M12 7V3" fill="none" stroke="#e9b949" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',kutlama:'<path fill="#ffb02e" d="M2 22L7 9l8 8z"/><path d="M12 9c1-4 3-5 6-6" fill="none" stroke="#ff5c8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12c3-2 5-2 7-1" fill="none" stroke="#4db2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 3v2M21 7v.1M20 17v.1" fill="none" stroke="#6fd06f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',alet:'<path d="M5 19L16 8" fill="none" stroke="#b8c4d2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#b8c4d2" d="M13 5l4-3 5 5-3 4z"/><path d="M19 20L7 8" fill="none" stroke="#c98a4b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 7a3.5 3.5 0 0 0 5 3 3.5 3.5 0 0 0 1-6" fill="none" stroke="#b8c4d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',bayrak:'<rect x="1" y="4" width="22" height="16" rx="1.5" fill="#e30a17"/><circle cx="9" cy="12" r="4.5" fill="#fff"/><circle cx="10.2" cy="12" r="3.6" fill="#e30a17"/><path fill="#fff" d="M12.6 12l5-1.6-3.1 4.3V9.3l3.1 4.3z"/>',uyari:'<path fill="#ffc233" d="M12 2l11 20H1z"/><path d="M12 9v6M12 18.5v.1" fill="none" stroke="#2b2200" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'};
+function ik(ad){return '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">'+IKON[ad]+'</svg>'}
+function simge(k){return ik(k===0?'gunes':k<=2?'az':k===3?'bulut':k<=48?'sis':k<=67?'yagmur':k<=77?'kar':k<=82?'saganak':k<=86?'karsag':'firtina')}
 var ayar={tema:'gok',saat:'kalin',sure:10},kurulu=false,sonGecis=Date.now();
 try{var k=JSON.parse(localStorage.getItem('ayar'));if(k){ayar=k;kurulu=true}}catch(e){}
 if(!ayar.v3){ayar.v3=1;ayar.kalinlik='kalin';ayar.saat='kalin';if(kurulu)try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){}}
@@ -545,7 +611,9 @@ function halkaSaat(d){
   var z=saatYazi(d.getHours())+':'+iki(d.getMinutes());
   return '<svg viewBox="0 0 200 200" role="img" aria-label="'+z+'"><circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="6"/><circle cx="100" cy="100" r="94" fill="none" stroke="var(--v)" stroke-width="6" stroke-linecap="round" pathLength="60" stroke-dasharray="'+d.getSeconds()+' 60" transform="rotate(-90 100 100)"/><text x="100" y="102" text-anchor="middle" dominant-baseline="middle" font-size="58" font-weight="800" fill="currentColor">'+z+'</text></svg>';
 }
-var SAYFALAR=['Saat','Hava','Hava 2','Takvim','Bayram','Mevsim','Vakit'];
+var SAYFALAR=['Saat','Hava','Hava 2','Takvim','Bayram 1','Bayram 2','Mevsim','Vakit','Hoş geldiniz'];
+// Takvim 2 araya girdi: kapatılmış sayfaların sıra numaraları kaydırılır
+if(!ayar.v4){ayar.v4=1;ayar.gizli=(ayar.gizli||[]).map(Number).map(function(i){return i>=4?i+1:i});if(kurulu)try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){}}
 var TUSLAR=[['renk','Renk'],['mod','Mod'],['yazi','Yazı'],['tam','Tam ekran'],['manzaraDugme','Manzara'],['resimDugme','Resim değiştir']];
 function secimCiz(id,liste,gizli){el(id).innerHTML=liste.map(function(m){return '<label><input type="checkbox" value="'+m[0]+'"'+((gizli||[]).map(String).indexOf(String(m[0]))<0?' checked':'')+'>'+m[1]+'</label>'}).join('')}
 function kapaliler(id){return [].filter.call(el(id).querySelectorAll('input'),function(i){return !i.checked}).map(function(i){return i.value})}
@@ -573,7 +641,9 @@ el('sayfaKutu').addEventListener('change',function(e){
 });
 var arkaNo=0,arkaKat=0,arkaSon=0;
 function arkaGoster(){
-  var k=el('arka').children,sira=arkaNo%7+1,r=new Image();
+  var k=el('arka').children,sira=arkaNo+1,r=new Image();
+  // Resim sayısı sınırsız: 1.jpg, 2.jpg... sırayla gider, numara bitince başa döner
+  r.onerror=function(){if(sira>1){arkaNo=0;arkaGoster()}};
   arkaSon=Date.now();
   // resim inmeden geçiş yapma, siyah ekran görünmesin
   r.onload=function(){arkaKat=1-arkaKat;k[arkaKat].style.backgroundImage='url(manzara/'+sira+'.jpg)';k[arkaKat].style.opacity=1;k[1-arkaKat].style.opacity=0;document.documentElement.classList.toggle('manzarali',ayar.manzara!=='kapali')};
@@ -593,14 +663,14 @@ function resimDegis(){
 }
 function ayarAc(){
   secimCiz('aSayfalar',SAYFALAR.map(function(a,i){return [i,a]}),ayar.gizli);secimCiz('aTuslar',TUSLAR,ayar.gizliTus);el('aManzara').value=ayar.manzara||'acik';
-  el('aSehir').value=sehir.ad;el('aBicim').value=ayar.bicim||'24';el('aOkunus').value=ayar.okunus||'kapali';el('aSes').value=ayar.ses||'kapali';secRenk=ayar.renk||'amber';renkCiz();
+  el('aSehir').value=sehir.ad;el('aHosAd').value=ayar.hosAd||'';el('aBicim').value=ayar.bicim||'24';el('aOkunus').value=ayar.okunus||'kapali';el('aSes').value=ayar.ses||'kapali';secRenk=ayar.renk||'amber';renkCiz();
   el('aSaat').value=ayar.saat;el('aKalin').value=ayar.kalinlik||'kalin';el('aBoyut').value=ayar.boyut||'normal';el('aStil').value=ayar.stil||'cam';temaSec(ayar.tema);el('aSure').value=ayar.sure;
   benimListe();el('ayar').style.display='block';
 }
 function ayarKaydet(){
   var gizli=kapaliler('aSayfalar').map(Number),gizliTus=kapaliler('aTuslar');
   if(gizli.length===SAYFALAR.length){bildir('En az bir sayfa açık kalmalı.');return}
-  ayar={manzara:el('aManzara').value,gizli:gizli,gizliTus:gizliTus,v2:1,v3:1,yazi:ayar.yazi,bicim:el('aBicim').value,okunus:el('aOkunus').value,ses:el('aSes').value,renk:secRenk,tema:secTema,kalinlik:el('aKalin').value,boyut:el('aBoyut').value,stil:el('aStil').value,saat:el('aSaat').value,sure:+el('aSure').value};
+  ayar={hosAd:el('aHosAd').value.trim(),manzara:el('aManzara').value,gizli:gizli,gizliTus:gizliTus,v2:1,v3:1,v4:1,yazi:ayar.yazi,bicim:el('aBicim').value,okunus:el('aOkunus').value,ses:el('aSes').value,renk:secRenk,tema:secTema,kalinlik:el('aKalin').value,boyut:el('aBoyut').value,stil:el('aStil').value,saat:el('aSaat').value,sure:+el('aSure').value};
   try{localStorage.setItem('ayar',JSON.stringify(ayar))}catch(e){}
   gorunum(new Date().getHours());
   var ad=el('aSehir').value.trim();
@@ -628,7 +698,7 @@ function saat(){
   else if(document.body.classList.contains('spiksel'))yaz('saat',retroSaat(iki(h)+':'+iki(d.getMinutes())+':'+iki(d.getSeconds())));
   else yaz('saat','<span>'+saatYazi(h)+'</span><em>:</em><span>'+iki(d.getMinutes())+'</span><small>'+iki(d.getSeconds())+'</small>');
   yaz('okunus',ayar.okunus==='acik'?okunus(h,d.getMinutes()):'');
-  yaz('selam',h<6?'İyi geceler':h<12?'Günaydın':h<14?'Tünaydın':h<18?'İyi günler':h<22?'İyi akşamlar':'İyi geceler');
+  yaz('selam',h<6?'İyi geceler':h<12?'Günaydın':h<18?'Tünaydın':h<22?'İyi akşamlar':'İyi geceler');
   yaz('tarih',d.getDate()+' '+AYLAR[d.getMonth()]+' '+d.getFullYear()+', '+GUNLER[d.getDay()]);
   if(el('ayar').style.display!=='block')gorunum(h);
   if(d.getDate()!==sonGun){sonGun=d.getDate();takvim(d)}
@@ -697,7 +767,7 @@ function haftaNo(d){
   t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));
   return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7);
 }
-var MEVSIMLER=[['İlkbahar','🌷',2,21,'İlkbahara'],['Yaz','☀️',5,21,'Yaza'],['Sonbahar','🍂',8,23,'Sonbahara'],['Kış','❄️',11,21,'Kışa']];
+var MEVSIMLER=[['İlkbahar','filiz',2,21,'İlkbahara'],['Yaz','gunes',5,21,'Yaza'],['Sonbahar','yaprak',8,23,'Sonbahara'],['Kış','tane',11,21,'Kışa']];
 function mevsim(d){
   var y=d.getFullYear(),g=new Date(y,d.getMonth(),d.getDate()),i=3;
   MEVSIMLER.forEach(function(m,n){if(g>=new Date(y,m[2],m[3]))i=n});
@@ -707,12 +777,12 @@ function mevsim(d){
     return Math.round((t-g)/864e5);
   }
   el('hafta').innerHTML='Yılın '+haftaNo(d)+'. haftası';
-  el('mevsimIkon').innerHTML=MEVSIMLER[i][1];
+  el('mevsimIkon').innerHTML=ik(MEVSIMLER[i][1]);
   el('mevsimAd').innerHTML=MEVSIMLER[i][0];
   el('mevsimKalan').innerHTML='Şu anki mevsim';
   var tarih=['21 Mart','21 Haziran','23 Eylül','21 Aralık'];
   el('mevsimler').innerHTML=[1,2,3].map(function(k){var n=(i+k)%4,m=MEVSIMLER[n];
-    return '<li><i>'+m[1]+'</i><span>'+m[0]+'<small>'+tarih[n]+'</small></span><b>'+kalan(m)+'</b><em>gün</em></li>'}).join('');
+    return '<li><i>'+ik(m[1])+'</i><span>'+m[0]+'<small>'+tarih[n]+'</small></span><b>'+kalan(m)+'</b><em>gün</em></li>'}).join('');
 }
 function takvim(d){
   mevsim(d);
@@ -738,19 +808,19 @@ function takvim(d){
     h+='<li class="'+o.tur+'"><span>'+temiz(o.ad)+'<br><small>'+o.t.getDate()+' '+AYLAR[o.t.getMonth()]+'</small></span><span>'+Math.round((o.t-g0)/864e5)+' gün</span></li>';
   });
   el('liste').innerHTML=h;
-  var kisa={'Ulusal Egemenlik ve Çocuk Bayramı':'Ulusal Egemenlik ve Çocuk','Gençlik ve Spor Bayramı':'Gençlik ve Spor','Demokrasi ve Milli Birlik Günü':'Demokrasi ve Milli Birlik'};
-  function sayim(id,desen){
-    var gor={},n=0,c='';
-    hepsi.forEach(function(o){
-      if(n>=5||gor[o.ad]||!desen.test(o.ad)||/arife/.test(o.ad))return;
-      gor[o.ad]=1;n++;
-      var k=Math.round((o.t-g0)/864e5);
-      c+='<li class="'+o.tur+'"><span>'+temiz(kisa[o.ad]||o.ad)+'<small>'+o.t.getDate()+' '+AYLAR[o.t.getMonth()]+' '+o.t.getFullYear()+'</small></span><b>'+(k?k+' gün':'Bugün')+'</b></li>';
-    });
-    el(id).innerHTML=c;
-  }
-  sayim('bMilli',/^(Ulusal Egemenlik|Gençlik ve Spor|Demokrasi|Zafer|Cumhuriyet)/);
-  sayim('bDini',/^(Ramazan|Kurban|Kadir)|Kandili/);
+  // Takvim 2: her bayram ve kandilin en yakın tarihi, kare kare
+  var var_={},kare=[];
+  hepsi.forEach(function(o){
+    if(var_[o.ad]||/arife/.test(o.ad)||!/^(Yılbaşı$|Emek|Ulusal Egemenlik|Gençlik ve Spor|Demokrasi|Zafer|Cumhuriyet|Ramazan Bayramı|Kurban|Kadir)|Kandili/.test(o.ad))return;
+    var_[o.ad]=1;
+    var k=Math.round((o.t-g0)/864e5);
+    var ikon=/Kandili|Kadir/.test(o.ad)?'mum':/Ramazan/.test(o.ad)?'hilal':/Kurban/.test(o.ad)?'cami':/Yılbaşı/.test(o.ad)?'kutlama':/Emek/.test(o.ad)?'alet':'bayrak';
+    kare.push('<div><span>'+ik(ikon)+'</span><strong>'+temiz(o.ad.replace(/ (ve Çocuk |ve Milli Birlik )?(Bayramı|Günü)$/,function(x){return /Ramazan|Kurban|Zafer|Cumhuriyet/.test(o.ad)?x:''}))+'</strong><small>'+o.t.getDate()+' '+AYLAR[o.t.getMonth()]+' '+o.t.getFullYear()+'</small><em>'+(k?k+' gün':'Bugün')+'</em></div>');
+  });
+  // Yaklaşanlar ilk sayfada, kalanı ikinci sayfada
+  var yari=8; // ilk sayfa 4x2, ikinci sayfa 3x2: boş kare kalmaz
+  el('bayram1').innerHTML=kare.slice(0,yari).join('');
+  el('bayram2').innerHTML=kare.slice(yari).join('');
   var ilk=hepsi.filter(function(o){return +o.t!==+g0})[0];
   el('siradaki').innerHTML=ilk?temiz(ilk.ad)+': '+Math.round((ilk.t-g0)/864e5)+' gün kaldı':'';
 }
@@ -804,14 +874,14 @@ function uyarilar(v){
     ilk('sicak',s>=35,i);
   }
   function ekle(ad,m){if(b[ad])l.push(m.replace('#',b[ad]))}
-  ekle('firtina','⛈️ Gök gürültülü fırtına bekleniyor (# civarı). Mümkünse dışarı çıkmayın.');
-  ekle('ruzgar','💨 Kuvvetli rüzgâr bekleniyor (# civarı). Balkondaki eşyaları sabitleyin.');
-  ekle('buzlu','🧊 Buzlanmaya yol açan yağış bekleniyor (# civarı). Yollarda dikkatli olun.');
-  ekle('kar','❄️ Kar bekleniyor (# civarı). Sıkı giyinin.');
-  ekle('yagmur','☔ Yağmur bekleniyor (# civarı). Şemsiyenizi alın.');
-  ekle('don','🥶 Don riski var (# civarı). Bitkileri koruyun.');
-  ekle('sis','🌫️ Sis bekleniyor (# civarı). Araç kullanırken dikkat edin.');
-  ekle('sicak','🥵 Çok sıcak hava bekleniyor (# civarı). Bol su için.');
+  ekle('firtina','Gök gürültülü fırtına bekleniyor (# civarı). Mümkünse dışarı çıkmayın.');
+  ekle('ruzgar','Kuvvetli rüzgâr bekleniyor (# civarı). Balkondaki eşyaları sabitleyin.');
+  ekle('buzlu','Buzlanmaya yol açan yağış bekleniyor (# civarı). Yollarda dikkatli olun.');
+  ekle('kar','Kar bekleniyor (# civarı). Sıkı giyinin.');
+  ekle('yagmur','Yağmur bekleniyor (# civarı). Şemsiyenizi alın.');
+  ekle('don','Don riski var (# civarı). Bitkileri koruyun.');
+  ekle('sis','Sis bekleniyor (# civarı). Araç kullanırken dikkat edin.');
+  ekle('sicak','Çok sıcak hava bekleniyor (# civarı). Bol su için.');
   return l.join('     •     ');
 }
 // Uyarı varsa uyarı, yoksa günün özeti akar
@@ -820,7 +890,7 @@ function seritMetni(){
   if(!v)return 'Hava bilgisi bekleniyor';
   if(Date.now()-havaZaman>108e5)return 'Hava bilgisi güncel değil, internet bağlantısını kontrol edin.';
   var u=uyarilar(v);
-  if(u)return '⚠️ '+u;
+  if(u)return 'DİKKAT: '+u;
   var c=v.current,d=v.daily,r=Math.round,k=d.weather_code[1];
   var yarin=k>=95?'fırtınalı':(k>=71&&k<=77)||k===85||k===86?'karlı':k>=51?'yağışlı':k>=45?'sisli':k>=3?'bulutlu':k>=1?'parçalı bulutlu':'açık';
   var p=v.hourly.precipitation_probability,yagis=p?Math.max.apply(null,p.map(Number)):null;
@@ -976,6 +1046,8 @@ function git(n){
   if(sar&&n===-1)l[u-1].e.style.transform='translateX('+(-u*100)+'%)';
   k.style.transform='translateX('+(-100*(sar?n:no))+'%)';
   if(sar)sarT=setTimeout(sarBitir,550);
+  // Hoş geldiniz sayfasında manzara daha açık görünür
+  document.documentElement.classList.toggle('hosta',!!l[no].e.querySelector('#hos'));
   el('noktalar').innerHTML=l.map(function(x,i){return '<button class="'+(i===no?'secili':'')+'" onclick="git('+i+')">'+x.ad+'</button>'}).join('');
 }
 var gizleT,acT;
@@ -1059,10 +1131,14 @@ if(!kurulu)ayarAc();
     function dk(t){return t.slice(0,2)*60+ +t.slice(3)}
     for(var i=0;i<6;i++)if(dk(g[i])>simdi){sira=i;kalan=dk(g[i])-simdi;break}
     if(sira<0){sira=0;var y=st?st[1]:veri.g[d.getDate()]||g;kalan=1440-simdi+dk(y[0])}
-    el('vListe').innerHTML=ADLAR.map(function(v,n){return '<div class="'+(n===sira?'sira':'')+'"><span>'+v[0]+'</span><b>'+g[n]+'</b></div>'}).join('');
+    el('vListe').innerHTML=ADLAR.map(function(v,n){return '<div class="'+(n===sira?'sira':sira>0&&n<sira?'gecti':'')+'">'+ik(['hilal','dogus','gunes','az','batis','gece'][n])+'<span>'+v[0]+'</span><b>'+g[n]+'</b></div>'}).join('');
     var sn=kalan*60-d.getSeconds();
     function iki3(n){return (n<10?'0':'')+n}
     el('vDurum').textContent='';
+    // Önceki vakitten bu yana geçen süre ve son 15 dakika vurgusu
+    var once=dk(g[(sira+5)%6]),toplam=(dk(g[sira])-once+1440)%1440||1440;
+    el('vCubuk').firstChild.style.width=Math.max(0,Math.min(100,100-sn/(toplam*60)*100))+'%';
+    el('vSayac').classList.toggle('yakin',sn<=900);
     el('vAd').textContent=ADLAR[sira][0];
     el('vKalan').textContent=iki3(Math.floor(sn/3600))+':'+iki3(Math.floor(sn/60)%60)+':'+iki3(sn%60);
     var h=sira===0&&simdi>=dk(g[5])?(st?st[1]:veri.g[d.getDate()]||g):g;
@@ -1110,6 +1186,12 @@ if(!kurulu)ayarAc();
   document.addEventListener('visibilitychange',iste);document.addEventListener('click',iste);
   iste();ciz();setInterval(ciz,5000);
 })();
+function hosSelamYaz(){el('hosSelam').textContent=el('selam').textContent}
+setInterval(hosSelamYaz,1000);hosSelamYaz();
+function hosYaz(){el('hosAd').textContent=ayar.hosAd||''}
+el('kaydet').addEventListener('click',hosYaz);hosYaz();
+// Uygulama Hoş geldiniz sayfasıyla açılır (Sayfalar'dan kapatılmadıysa)
+(function(){var i=acikSayfalar().map(function(x){return x.ad}).indexOf('Hoş geldiniz');if(i>=0)git(i)})();
 </script>
 </body>
 </html>
